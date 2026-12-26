@@ -1,0 +1,7 @@
+﻿dataset,optimizer,n_seeds,mean_final_top1_pct,mean_best_top1_pct
+CIFAR-100,adamw,2,40.26,40.38
+CIFAR-100,cadamw,2,40.73,40.73
+Mini-ImageNet,adamw,2,35.05,35.12
+Mini-ImageNet,cadamw,2,36.28,36.8
+Mini-ImageNet,claprop,1,36.96,36.96
+Mini-ImageNet,laprop,1,35.18,35.6
