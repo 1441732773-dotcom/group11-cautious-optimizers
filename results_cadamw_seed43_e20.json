@@ -1,0 +1,15 @@
+{
+  "data_dir": "./data",
+  "model": "vit_small_patch16_224",
+  "optimizer": "cadamw",
+  "epochs": 20,
+  "batch_size": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.05,
+  "seed": 43,
+  "num_workers": 4,
+  "final_test_acc": 0.4043,
+  "best_test_acc": 0.4043,
+  "elapsed_seconds": 681.033324371092,
+  "peak_gpu_memory_gb": 2.598570496
+}
