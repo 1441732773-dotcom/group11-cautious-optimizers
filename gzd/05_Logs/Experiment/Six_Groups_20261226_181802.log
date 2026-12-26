@@ -1,0 +1,28 @@
+
+Experiment: Six hyperparameter combinations
+Researcher: gzd
+Start Time: 2026-12-26 18:18:02.980910
+End Time: 2026-12-26 18:18:02.992600
+Duration: 0.00324960 s
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+Initial Position: [1. 1.]
+Steps: 40
+Seed: 42
+Deterministic: True
+Mask: Element-wise binary
+Additional Rescaling: False
+
+Parameters:
+[(0.01, 0.5), (0.01, 0.9), (0.01, 0.99), (0.01, 0.999), (0.1, 0.99), (0.001, 0.99)]
+
+Results:
+ Group    LR  Beta  GDM_Final_Loss  CGDM_Final_Loss  GDM_Increase  CGDM_Increase  Mask_Ratio  Loss_Reduction_pct
+     1 0.010 0.500        0.036137     3.613716e-02             0              0      0.0000            0.000000
+     2 0.010 0.900        0.012725     2.944932e-04            15              0      0.6375           97.685790
+     3 0.010 0.990        1.114203     1.151832e-03            20              1      0.7125           99.896623
+     4 0.010 0.999        1.597224     2.886368e-03            20              1      0.7125           99.819288
+     5 0.100 0.990        3.835373     8.649934e-07            20              4      0.7250           99.999977
+     6 0.001 0.990        2.222172     3.718120e-03            16              1      0.3000           99.832681
