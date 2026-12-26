@@ -1,0 +1,18 @@
+{
+  "model": "vit_small_patch16_224",
+  "optimizer": "adamw",
+  "epochs": 20,
+  "batch_size": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.05,
+  "seed": 43,
+  "num_workers": 4,
+  "dataset": "timm/mini-imagenet",
+  "eval_split": "validation",
+  "train_samples": 50000,
+  "val_samples": 10000,
+  "final_val_top1": 0.3523,
+  "best_val_top1": 0.3523,
+  "elapsed_seconds": 1464.9799956735224,
+  "peak_gpu_memory_gb": 2.600274432
+}
