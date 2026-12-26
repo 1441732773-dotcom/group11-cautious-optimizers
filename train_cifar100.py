@@ -2,6 +2,7 @@ import argparse
 import json
 import random
 import time
+from pathlib import Path
 
 import numpy as np
 import timm
@@ -16,13 +17,15 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--data-dir", default="./data")
     p.add_argument("--model", default="vit_small_patch16_224")
-    p.add_argument("--optimizer", choices=["adamw", "cadamw"], default="adamw")
+    p.add_argument("--optimizer", choices=["adamw", "cadamw", "laprop", "claprop"], default="adamw")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=5e-4)
     p.add_argument("--weight-decay", type=float, default=0.05)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-workers", type=int, default=4)
+    p.add_argument("--output-dir", default=".")
+    p.add_argument("--pilot-batches", type=int, default=0, help="Time N training batches and exit")
     return p.parse_args()
 
 
@@ -67,16 +70,23 @@ def main():
     scaler = torch.amp.GradScaler("cuda")
 
     torch.cuda.reset_peak_memory_stats()
+    if args.optimizer in ("laprop", "claprop"):
+        assert all(group["caution"] == (args.optimizer == "claprop")
+                   for group in optimizer.param_groups)
+    print(args, torch.cuda.get_device_name(), flush=True)
+    history = []
     best_acc = 0.0
     test_acc = 0.0
     start = time.perf_counter()
 
     for epoch in range(1, args.epochs + 1):
+        epoch_start = time.perf_counter()
+        epoch_lr = optimizer.param_groups[0]["lr"]
         model.train()
         running_loss = 0.0
         correct = 0
         total = 0
-        for images, labels in train_loader:
+        for step, (images, labels) in enumerate(train_loader, 1):
             images = images.to(device, non_blocking=True)
             labels = labels.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
@@ -89,6 +99,15 @@ def main():
             running_loss += loss.item() * labels.size(0)
             correct += (logits.argmax(1) == labels).sum().item()
             total += labels.size(0)
+            if args.pilot_batches:
+                if step == 5:
+                    warmup_end = time.perf_counter()
+                if step == args.pilot_batches:
+                    if step > 5:
+                        seconds = (time.perf_counter() - warmup_end) / (step - 5)
+                        print(f"Estimated training seconds/epoch: {seconds * len(train_loader):.1f}")
+                    print("Pilot loss", loss.item(), "peak GB", torch.cuda.max_memory_allocated()/1e9)
+                    return
 
         scheduler.step()
         model.eval()
@@ -105,12 +124,15 @@ def main():
 
         test_acc = val_correct / val_total
         best_acc = max(best_acc, test_acc)
+        history.append(dict(epoch=epoch, train_loss=running_loss / total,
+                            train_acc=correct / total, test_acc=test_acc,
+                            lr=epoch_lr, seconds=time.perf_counter() - epoch_start))
         print(
             f"Epoch {epoch:02d}/{args.epochs} | "
             f"train_loss={running_loss / total:.4f} | "
             f"train_acc={correct / total:.4f} | "
             f"test_acc={test_acc:.4f} | "
-            f"lr={optimizer.param_groups[0]['lr']:.6g}",
+            f"lr={epoch_lr:.6g} | seconds={history[-1]['seconds']:.1f}",
             flush=True,
         )
 
@@ -118,16 +140,24 @@ def main():
     peak_gb = torch.cuda.max_memory_allocated() / 1e9
     result = vars(args).copy()
     result.update(
+        gpu=torch.cuda.get_device_name(),
+        torch_version=torch.__version__,
+        timm_version=timm.__version__,
+        train_size=len(train_ds),
+        test_size=len(test_ds),
+        history=history,
         final_test_acc=test_acc,
         best_test_acc=best_acc,
         elapsed_seconds=elapsed,
         peak_gpu_memory_gb=peak_gb,
     )
     out = f"results_{args.optimizer}_seed{args.seed}_e{args.epochs}.json"
+    Path(args.output_dir).mkdir(parents=True, exist_ok=True)
+    out = Path(args.output_dir) / out
     with open(out, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     print("Saved", out)
-    print(json.dumps(result, indent=2))
+    print(f"Final accuracy {test_acc:.2%}, elapsed {elapsed:.1f}s")
 
 
 if __name__ == "__main__":
