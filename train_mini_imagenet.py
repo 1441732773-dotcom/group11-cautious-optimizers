@@ -22,7 +22,7 @@ from torchvision import transforms
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="vit_small_patch16_224")
-    p.add_argument("--optimizer", choices=["adamw", "cadamw", "claprop", "maskonly"], default="adamw")
+    p.add_argument("--optimizer", choices=["adamw", "cadamw", "claprop", "maskonly", "scaleonly"], default="adamw")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=5e-4)
@@ -108,13 +108,14 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = timm.create_model(args.model, pretrained=False, num_classes=100).to(device)
-    base_opt = "claprop" if args.optimizer == "maskonly" else args.optimizer
+    base_opt = "claprop" if args.optimizer in ("maskonly", "scaleonly") else args.optimizer
     optimizer = timm.optim.create_optimizer_v2(
         model, opt=base_opt, lr=args.lr, weight_decay=args.weight_decay
     )
-    if args.optimizer == "maskonly":
-        from tyq.mask_only import MaskOnlyLaProp
-        optimizer = MaskOnlyLaProp(optimizer.param_groups, **optimizer.defaults)
+    if args.optimizer in ("maskonly", "scaleonly"):
+        from tyq.mask_only import MaskOnlyLaProp, ScaleOnlyLaProp
+        variant = MaskOnlyLaProp if args.optimizer == "maskonly" else ScaleOnlyLaProp
+        optimizer = variant(optimizer.param_groups, **optimizer.defaults)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     criterion = nn.CrossEntropyLoss()
     scaler = torch.amp.GradScaler("cuda")

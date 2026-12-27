@@ -1,8 +1,16 @@
 # Mini-ImageNet 上的 C-LaProp 消融实验
 
-**研究问题**　屏蔽与当前梯度冲突的更新后，再放大剩下的更新，能否提高验证准确率？
+**研究问题**　保留放大规则时，屏蔽冲突方向有何影响？保留屏蔽规则时，放大步长有何影响？
 
-两组共用[训练脚本](../../train_mini_imagenet.py)。对每个参数张量，先保留动量和当前梯度同号的分量，记保留比例为 r。完整版将保留的更新乘以 `1 / max(r, 0.001)`，[消融版](../mask_only.py)直接应用保留的更新。两组都保留完整的动量历史。例如 10 个分量中有 5 个通过判断，两组都只更新这 5 个分量，完整版把它们的步长放大为原来的 2 倍。这里的步长仅指动量更新，权重衰减在两组中另行计算。
+三组共用[训练脚本](../../train_mini_imagenet.py)。对每个参数张量，计算动量和当前梯度同号的分量比例 r。放大倍数为 `1 / max(r, 0.001)`。下表以 10 个分量中有 5 个同号为例，展示[两种消融](../mask_only.py)分别改变了什么。
+
+| 方法 | 屏蔽冲突方向 | 动态放大 | 例子中的动量更新 |
+|---|---|---|---|
+| 完整 C-LaProp | 是 | 是 | 只更新同号的 5 个分量，步长乘 2 |
+| Mask Only | 是 | 否 | 只更新同号的 5 个分量，保持原步长 |
+| Scale Only | 否 | 是 | 10 个分量全部更新，步长都乘 2 |
+
+Scale Only 仍计算同号比例来确定倍数，但不拦截冲突方向。三组都保留完整的动量历史，另行计算权重衰减。训练路径不同，每步的同号比例也可能不同。
 
 ## 结果
 
@@ -10,10 +18,15 @@
 |---|---:|---:|---:|---:|---:|
 | [完整 C-LaProp](results_miniimagenet_claprop_seed42_e20.json) | 35.66% | 35.94% | 15 | 0.8940 | 56.94 分钟 |
 | [仅屏蔽冲突方向](results_miniimagenet_maskonly_seed42_e20.json) | 39.54% | 39.54% | 20 | 0.3607 | 51.95 分钟 |
+| [仅动态放大](results_miniimagenet_scaleonly_seed42_e20.json) | 33.62% | 34.08% | 17 | 1.5765 | 53.75 分钟 |
 
-去掉放大后，第 20 轮验证准确率提高 **3.88 个百分点**，在同一万张验证图中多答对 388 张。消融版在全部 20 轮的验证准确率均高于完整版，第 10 轮已达到 36.87%，超过完整版的最高值。 只测试了一个随机种子和一套学习率设置。两组都会屏蔽冲突方向，因此这次实验无法单独判断屏蔽本身的作用。
+- 保留动态放大时，屏蔽冲突方向让最终验证准确率从 33.62% 提高到 35.66%，多答对 204 张。
+- 保留方向屏蔽时，去掉放大让最终验证准确率从 35.66% 提高到 39.54%，多答对 388 张。
+- 按相同轮次比较，20 轮的验证准确率均为 Mask Only > C-LaProp > Scale Only。
 
-![两组逐轮验证准确率和训练损失](comparison.png)
+本次只测试了一个随机种子和一套学习率设置。本地尚未在相同设置下跑普通 LaProp，因此无法判断仅动态放大相对普通 LaProp 的效果。
+
+![三组逐轮验证准确率和训练损失](comparison.png)
 
 ## 实验设置
 
@@ -30,7 +43,7 @@ python -m pip install -r tyq/mini_imagenet/requirements.txt
 python -c "from huggingface_hub import snapshot_download; snapshot_download('timm/mini-imagenet', repo_type='dataset', revision='bd8779f9d33c061ea6e75fdd3bce4e43dd679060', allow_patterns=['data/train-*.parquet','data/validation-*.parquet'], local_dir='data/mini-snapshot')"
 $shards = 'data/mini-snapshot/data'
 python tyq/mask_only.py
-foreach ($opt in 'claprop','maskonly') {
+foreach ($opt in 'claprop','maskonly','scaleonly') {
     python train_mini_imagenet.py --parquet-dir $shards --optimizer $opt --epochs 20 --num-workers 4 --seed 42 --batch-size 64 --lr 0.0005 --weight-decay 0.05 --output-dir tyq/mini_imagenet
     if ($LASTEXITCODE -ne 0) { throw "Training failed for $opt" }
 }
