@@ -22,7 +22,7 @@ from torchvision import transforms
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="vit_small_patch16_224")
-    p.add_argument("--optimizer", choices=["adamw", "cadamw", "claprop", "maskonly", "scaleonly"], default="adamw")
+    p.add_argument("--optimizer", choices=["adamw", "cadamw", "laprop", "claprop", "maskonly", "scaleonly"], default="adamw")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=5e-4)
