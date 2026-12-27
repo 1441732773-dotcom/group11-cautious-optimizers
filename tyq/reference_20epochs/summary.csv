@@ -1,0 +1,11 @@
+﻿dataset,seed,optimizer,final_top1_pct,best_top1_pct,elapsed_seconds,peak_gpu_memory_gb
+CIFAR-100,42,adamw,40.86,40.86,576.37,2.5986
+CIFAR-100,42,cadamw,41.02,41.02,661.17,2.5986
+CIFAR-100,43,adamw,39.66,39.91,576.65,2.5986
+CIFAR-100,43,cadamw,40.43,40.43,681.03,2.5986
+Mini-ImageNet,42,adamw,34.87,35.01,1437.51,2.6003
+Mini-ImageNet,42,cadamw,37.42,38.17,1415.22,2.6003
+Mini-ImageNet,42,claprop,36.96,36.96,2868.33,2.6003
+Mini-ImageNet,42,laprop,35.18,35.6,2908.68,2.6003
+Mini-ImageNet,43,adamw,35.23,35.23,1464.98,2.6003
+Mini-ImageNet,43,cadamw,35.14,35.42,1435.96,2.6003
