@@ -1,0 +1,43 @@
+nohup: ignoring input
+train samples: 50000, validation samples: 10000
+/opt/conda/lib/python3.11/site-packages/PIL/TiffImagePlugin.py:935: UserWarning: Corrupt EXIF data.  Expecting to read 2 bytes but only got 0. 
+  warnings.warn(str(msg))
+Epoch 01/20 | train_loss=4.0711 | train_acc=0.0852 | val_top1=0.1165 | lr=0.000496922
+Epoch 02/20 | train_loss=3.6861 | train_acc=0.1433 | val_top1=0.1602 | lr=0.000487764
+Epoch 03/20 | train_loss=3.5050 | train_acc=0.1749 | val_top1=0.1723 | lr=0.000472752
+Epoch 04/20 | train_loss=3.3463 | train_acc=0.2032 | val_top1=0.2047 | lr=0.000452254
+Epoch 05/20 | train_loss=3.2058 | train_acc=0.2275 | val_top1=0.2285 | lr=0.000426777
+Epoch 06/20 | train_loss=3.0592 | train_acc=0.2552 | val_top1=0.2418 | lr=0.000396946
+Epoch 07/20 | train_loss=2.9249 | train_acc=0.2807 | val_top1=0.2649 | lr=0.000363498
+Epoch 08/20 | train_loss=2.7811 | train_acc=0.3067 | val_top1=0.2782 | lr=0.000327254
+Epoch 09/20 | train_loss=2.6323 | train_acc=0.3344 | val_top1=0.3043 | lr=0.000289109
+Epoch 10/20 | train_loss=2.4771 | train_acc=0.3672 | val_top1=0.3162 | lr=0.00025
+Epoch 11/20 | train_loss=2.3130 | train_acc=0.4012 | val_top1=0.3294 | lr=0.000210891
+Epoch 12/20 | train_loss=2.1303 | train_acc=0.4434 | val_top1=0.3418 | lr=0.000172746
+Epoch 13/20 | train_loss=1.9294 | train_acc=0.4843 | val_top1=0.3453 | lr=0.000136502
+Epoch 14/20 | train_loss=1.7196 | train_acc=0.5377 | val_top1=0.3578 | lr=0.000103054
+Epoch 15/20 | train_loss=1.5166 | train_acc=0.5883 | val_top1=0.3617 | lr=7.32233e-05
+Epoch 16/20 | train_loss=1.3161 | train_acc=0.6443 | val_top1=0.3654 | lr=4.77458e-05
+Epoch 17/20 | train_loss=1.1506 | train_acc=0.6907 | val_top1=0.3624 | lr=2.72484e-05
+Epoch 18/20 | train_loss=1.0263 | train_acc=0.7266 | val_top1=0.3678 | lr=1.22359e-05
+Epoch 19/20 | train_loss=0.9455 | train_acc=0.7513 | val_top1=0.3683 | lr=3.07791e-06
+Epoch 20/20 | train_loss=0.9017 | train_acc=0.7610 | val_top1=0.3696 | lr=0
+Saved results_miniimagenet_claprop_seed42_e20.json
+{
+  "model": "vit_small_patch16_224",
+  "optimizer": "claprop",
+  "epochs": 20,
+  "batch_size": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.05,
+  "seed": 42,
+  "num_workers": 2,
+  "dataset": "timm/mini-imagenet",
+  "eval_split": "validation",
+  "train_samples": 50000,
+  "val_samples": 10000,
+  "final_val_top1": 0.3696,
+  "best_val_top1": 0.3696,
+  "elapsed_seconds": 2868.327106709592,
+  "peak_gpu_memory_gb": 2.600274432
+}
