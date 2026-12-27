@@ -1,0 +1,45 @@
+
+Experiment: Figure 2 Grid Search
+Researcher: gzd
+Start Time: 2026-12-26 18:38:43.403428
+Record Time: 2026-12-26 18:39:38.706891
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+
+Objective: 4*w1^2 + w2^2
+Initial Position: [1, 1]
+Initial Momentum: [0, 0]
+
+Grid Size: 200 x 200
+Steps: 100
+Total Experiments: 80000
+
+Learning Rate Range: 0.00125 - 0.49875
+Beta Range: 0.0025 - 0.9975
+Grid Sampling: Cell Centers
+
+Rate Estimation: exp(slope / 2)
+Regression: log(loss) against iteration
+Regression Interval: 0 to 100
+Plot Y Axis: 2 * actual learning rate
+
+Cautious Mask: Element-wise binary
+Additional Rescaling: False
+
+GDM Search Time: 0.06082730 s
+CGDM Search Time: 0.07687790 s
+
+Results:
+Algorithm  Best_LR  Best_Beta  Paper_Rate  Reproduced_Rate  Relative_Error_pct
+      GDM  0.22125     0.1125       0.332         0.335883            1.169712
+    C-GDM  0.22375     0.1225       0.294         0.331598           12.788422
+
+Validation:
+     LR   Beta  GDM_Single  GDM_Batch  CGDM_Single  CGDM_Batch Test
+0.02625 0.1025    0.939382   0.939382     0.939382    0.939382 PASS
+0.12625 0.2525    0.501248   0.501248     0.495840    0.495840 PASS
+0.20125 0.1525    0.390062   0.390062     0.381125    0.381125 PASS
+0.25125 0.5025    0.710177   0.710177     0.634857    0.634857 PASS
+0.37625 0.9025    0.949675   0.949675     0.801402    0.801402 PASS

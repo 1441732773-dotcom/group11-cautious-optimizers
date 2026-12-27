@@ -1,0 +1,41 @@
+
+Experiment: GDM vs C-GDM
+Researcher: gzd
+Record Time: 2026-12-26 18:17:22
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+
+Objective: 4*w1^2 + w2^2
+Initial Position: [1. 1.]
+Initial Momentum: [0, 0]
+Seed: 42
+Deterministic: True
+
+Learning Rate: 0.1
+Momentum: 0.99
+Steps: 40
+
+Mask Type: Element-wise binary mask
+Additional Rescaling: False
+
+GDM Final Loss: 3.835372836520e+00
+CGDM Final Loss: 8.649933857055e-07
+
+GDM Time: 0.00074200 s
+CGDM Time: 0.00047210 s
+
+Total Update Opportunities: 80
+Masked Updates: 58
+Masked Steps: 38
+Masked Ratio: 72.50%
+
+Full Update Steps: 2
+Partial Update Steps: 18
+No Update Steps: 20
+
+GDM Loss Increase Count: 20
+CGDM Loss Increase Count: 4
+
+CGDM Loss Increase Steps: [ 2 12 15 29]

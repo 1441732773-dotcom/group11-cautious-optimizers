@@ -1,0 +1,4 @@
+﻿Algorithm,Initial_Loss,Final_Loss,Loss_Increase_Count,Steps_to_1e-3,Steps_to_1e-6,Steps_to_1e-10
+GD,5.0,8.934495512300936e-18,0,9,16,25
+GDM,5.0,8.506859122492205e-35,0,6,10,14
+C-GDM,5.0,5.007269778135289e-37,1,6,8,13

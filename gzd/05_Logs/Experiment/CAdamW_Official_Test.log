@@ -1,0 +1,8 @@
+Date: 2026-12-26 19:11:15.024160
+PyTorch: 2.6.0+cu118
+CUDA: True
+./01_CAdamW\c_adamw_compat.py:133: FutureWarning: This implementation of AdamW is deprecated and will be removed in a future version. Use the PyTorch implementation torch.optim.AdamW instead, or set `no_deprecation_warning=True` to disable this warning
+  warnings.warn(
+Param 0 changed by: 0.099998
+Param 1 changed by: 0.010000
+✅ C-AdamW with foreach ran successfully.

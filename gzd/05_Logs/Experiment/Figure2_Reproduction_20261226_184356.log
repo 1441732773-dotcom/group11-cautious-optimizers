@@ -1,0 +1,53 @@
+
+Experiment: Figure 2 Reproduction
+Researcher: gzd
+
+GDM/CGDM Start: 2026-12-26 18:38:43.403428
+Variants Start: 2026-12-26 18:42:59.209301
+Record Time: 2026-12-26 18:43:56.710781
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+Deterministic: True
+
+Objective: 4*w1^2 + w2^2
+Initial Position: [1, 1]
+Initial Momentum: [0, 0]
+
+Grid Size: 200 x 200
+Steps: 100
+
+Algorithms: 5
+Total Parameter Runs: 200000
+
+Actual Learning Rate Range:
+0.00125 - 0.49875
+
+Momentum Range:
+0.0025 - 0.9975
+
+Rate Estimation:
+exp(slope / 2)
+
+Regression Interval:
+0 to 100
+
+Additional Mask Rescaling: False
+Plot Y Axis: 2 * Actual Learning Rate
+
+Running Time:
+GDM: 0.06082730 s
+CGDM: 0.07687790 s
+Variants: {'C-GDM c=0.01': 0.06579289999899629, 'C-GDM c=0.1': 0.0680488999987574, 'Inner Product': 0.062474500000462285}
+
+Cross Validation Max Error:
+0.000000000000e+00
+
+Experimental Results:
+    Algorithm  Best_LR  Best_Beta  Paper_Rate  Reproduced_Rate  Relative_Error_pct  Convergence_Area_pct
+          GDM  0.22125     0.1125       0.332         0.335883            1.169712               74.9925
+        C-GDM  0.22375     0.1225       0.294         0.331598           12.788422               75.0000
+ C-GDM c=0.01  0.22375     0.1225       0.291         0.333696           14.672168               75.0000
+  C-GDM c=0.1  0.22625     0.1225       0.286         0.331219           15.810990               75.0000
+Inner Product  0.22125     0.1125       0.322         0.332701            3.323289               75.0000

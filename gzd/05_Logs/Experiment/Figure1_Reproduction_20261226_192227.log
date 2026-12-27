@@ -1,0 +1,40 @@
+
+Experiment: Figure 1 Reproduction
+Researcher: gzd
+
+Start Time: 2026-12-26 19:22:06.189697
+Record Time: 2026-12-26 19:22:27.823223
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+
+Objective: 4*w1^2 + w2^2
+Initial Position: [1, 1]
+Initial Momentum: [0, 0]
+Steps: 40
+Deterministic: True
+
+GD Learning Rate: 0.2
+
+GDM Learning Rate: 0.22222222222222218
+GDM Beta: 0.1111111111111111
+
+CGDM Learning Rate: 0.22375
+CGDM Beta: 0.1225
+
+GD Time: 0.00019530 s
+GDM Time: 0.00021150 s
+CGDM Time: 0.00046570 s
+
+Hamiltonian Convention:
+H = L + 0.5 * sum(s^2)
+
+GDM Final Hamiltonian: 3.397455286524e-33
+CGDM Final Hamiltonian: 1.575276115141e-35
+
+Results:
+Algorithm  Initial_Loss   Final_Loss  Loss_Increase_Count  Steps_to_1e-3  Steps_to_1e-6  Steps_to_1e-10
+       GD           5.0 8.934496e-18                    0              9             16              25
+      GDM           5.0 8.506859e-35                    0              6             10              14
+    C-GDM           5.0 5.007270e-37                    1              6              8              13

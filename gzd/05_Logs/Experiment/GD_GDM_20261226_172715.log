@@ -1,0 +1,27 @@
+
+Experiment: GD and GDM Baseline
+Researcher: gzd
+Date: 2026-12-26 17:27:15
+
+Python: 3.11.8
+NumPy: 1.26.4
+Device: CPU
+Random Seed: 42
+Deterministic: True
+
+Objective: 4*w1^2 + w2^2
+Initial Position: [1. 1.]
+Initial Momentum: [0, 0]
+Steps: 40
+
+GD Learning Rate: 0.2
+GD Final Loss: 8.934495512301e-18
+GD Running Time: 0.00021670 s
+
+GDM Learning Rate: 0.22222222222222218
+GDM Momentum: 0.1111111111111111
+GDM Final Loss: 8.506859122492e-35
+GDM Running Time: 0.00044870 s
+
+Raw Data: GD_GDM_results.csv
+Summary: GD_GDM_comparison.csv

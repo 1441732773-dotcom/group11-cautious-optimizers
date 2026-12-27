@@ -1,0 +1,6 @@
+﻿Test,Status,Detail
+Test 1: Aligned Update,PASS,"Before=[1.0, 1.0], After=[0.9900000095367432, 0.9900000095367432]"
+Test 2: Direction Conflict,PASS,"Before=[0.9900000095367432, 0.9900000095367432], After=[0.9900000095367432, 0.9700000882148743]"
+Test 3: Full Mask Stability,PASS,"Before=[0.9900000095367432, 0.9900000095367432], After=[0.9900000095367432, 0.9900000095367432]"
+Test 4: Mask Normalization,PASS,"Expected=0.0199999800, Actual=0.0199999213, Error=5.8678151105e-08"
+Test 5: Multi-step Numerical Consistency,PASS,Maximum absolute error=1.0516792870e-07
